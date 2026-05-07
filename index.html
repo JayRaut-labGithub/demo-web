@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Computer Zone & Laptop | ecarengp | Sitaburdi, Nagpur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #020c18;
+      --bg2:      #041428;
+      --accent:   #00d4ff;
+      --accent2:  #0055ff;
+      --glow:     #00d4ff55;
+      --text:     #d0eaff;
+      --muted:    #5a7a9a;
+      --card:     #071e36;
+      --border:   #0e3a5c;
+      --gold:     #ffb400;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── GRID BACKGROUND ─────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── SCAN LINE ───────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(transparent, var(--accent), transparent);
+      animation: scan 6s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+      opacity: .3;
+    }
+    @keyframes scan { to { top: 200%; } }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(2,12,24,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-shadow: 0 0 20px var(--accent);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-size: .95rem;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 5% 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* animated orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .15;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb1 { width: 500px; height: 500px; background: var(--accent2); top: -100px; left: -150px; }
+    .orb2 { width: 400px; height: 400px; background: var(--accent); bottom: -80px; right: -100px; animation-delay: -4s; }
+    .orb3 { width: 300px; height: 300px; background: var(--gold); top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: -2s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-30px) scale(1.05); }
+    }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 900px; }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .75rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 16px;
+      border-radius: 2px;
+      letter-spacing: 3px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .6s ease both;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      line-height: 1.1;
+      animation: fadeUp .6s .15s ease both;
+    }
+    .hero h1 .line1 { color: #fff; }
+    .hero h1 .line2 {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--accent);
+      text-shadow: none;
+    }
+    .hero h1 .line3 { color: var(--gold); }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin: 1.5rem 0 2.5rem;
+      animation: fadeUp .6s .3s ease both;
+      font-weight: 300;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp .6s .45s ease both;
+    }
+
+    .btn {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .btn-primary:hover {
+      background: #fff;
+      box-shadow: 0 0 30px var(--accent);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .btn-outline:hover {
+      background: var(--glow);
+      box-shadow: 0 0 20px var(--glow);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── TICKER ──────────────────────────────────────── */
+    .ticker-wrap {
+      background: var(--accent);
+      padding: 10px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 20s linear infinite;
+    }
+    .ticker span {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .85rem;
+      color: var(--bg);
+      font-weight: bold;
+      padding: 0 3rem;
+    }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── SECTION COMMON ──────────────────────────────── */
+    section { position: relative; z-index: 2; padding: 100px 5%; }
+    .section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .7rem;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .section-title span { color: var(--accent); }
+    .section-desc {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 560px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ─── PRODUCTS ────────────────────────────────────── */
+    .products { background: var(--bg2); }
+    .products-header { text-align: center; margin-bottom: 4rem; }
+    .products-header .section-desc { margin: 0 auto; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, var(--glow));
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 40px var(--glow);
+    }
+    .product-card:hover::before { opacity: 1; }
+
+    .product-icon {
+      font-size: 3rem;
+      margin-bottom: 1.25rem;
+      display: block;
+      filter: drop-shadow(0 0 10px var(--accent));
+    }
+    .product-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .5rem;
+      letter-spacing: 1px;
+    }
+    .product-desc {
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+    .product-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .65rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 2px 10px;
+      letter-spacing: 2px;
+    }
+
+    /* ─── WHY US ──────────────────────────────────────── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: 1fr; }
+      nav .nav-links { display: none; }
+    }
+
+    .why-features { display: flex; flex-direction: column; gap: 1.5rem; }
+    .feature-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: border-color .3s;
+    }
+    .feature-item:hover { border-color: var(--accent); }
+    .feature-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 8px var(--accent));
+    }
+    .feature-title {
+      font-family: 'Orbitron', monospace;
+      font-size: .9rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .3rem;
+    }
+    .feature-text { font-size: .95rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+    /* stat box */
+    .stats-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 3rem 2rem;
+      position: relative;
+      clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+    }
+    .stats-box::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      border-top: 30px solid var(--accent);
+      border-left: 30px solid transparent;
+    }
+    .stat-item { margin-bottom: 2.5rem; }
+    .stat-item:last-child { margin-bottom: 0; }
+    .stat-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-shadow: 0 0 20px var(--accent);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 1rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: .3rem;
+    }
+    .stat-bar {
+      height: 3px;
+      background: var(--border);
+      margin-top: .75rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-bar-fill {
+      position: absolute;
+      top: 0; left: 0; height: 100%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      animation: barLoad 1.5s ease forwards;
+      transform-origin: left;
+    }
+    @keyframes barLoad { from { width: 0; } }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    .contact { background: var(--bg2); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    @media (max-width: 768px) { .contact-inner { grid-template-columns: 1fr; } }
+
+    .contact-details { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.25rem;
+      border-left: 3px solid var(--accent);
+      background: var(--card);
+    }
+    .contact-icon { font-size: 1.5rem; }
+    .contact-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .7rem;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: .25rem;
+    }
+    .contact-value { font-size: 1.05rem; color: var(--text); font-weight: 600; }
+
+    /* form */
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: .7rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .form-input, .form-select, .form-textarea {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--glow);
+    }
+    .form-select option { background: var(--bg); }
+    .form-textarea { resize: vertical; min-height: 100px; }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-brand {
+      font-family: 'Orbitron', monospace;
+      font-size: .9rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .footer-text { font-size: .85rem; color: var(--muted); }
+    .footer-text span { color: var(--gold); font-weight: 700; }
+
+    /* ─── TOAST ───────────────────────────────────────── */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      padding: 14px 28px;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all .4s;
+      z-index: 999;
+      letter-spacing: 1px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ─── ANIMATED COUNTER ────────────────────────────── */
+    .counter { display: inline-block; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>CZ</span>&L</a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-inner">
+    <div class="badge">// AUTHORISED DEALER — ECARENGP //</div>
+    <h1>
+      <div class="line1">COMPUTER ZONE</div>
+      <div class="line2">&amp; LAPTOP</div>
+      <div class="line3">SOLUTIONS</div>
+    </h1>
+    <p class="hero-sub">
+      Desktops · Laptops · Biometric Systems · Network Infrastructure<br>
+      Sitaburdi, Nagpur — Your Trusted Tech Partner
+    </p>
+    <div class="cta-row">
+      <a href="#products" class="btn btn-primary">Explore Products</a>
+      <a href="#contact" class="btn btn-outline">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span>⚡ Desktop PCs</span><span>💻 Laptops</span><span>🔐 Biometric Systems</span><span>🌐 Networking Solutions</span><span>🛠 AMC &amp; Support</span><span>🏪 Sitaburdi, Nagpur</span><span>📞 Authorised Dealer – ecarengp</span><span>⚡ Desktop PCs</span><span>💻 Laptops</span><span>🔐 Biometric Systems</span><span>🌐 Networking Solutions</span><span>🛠 AMC &amp; Support</span><span>🏪 Sitaburdi, Nagpur</span><span>📞 Authorised Dealer – ecarengp</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div class="section-label">// Our Offerings //</div>
+    <h2 class="section-title">What We <span>Deal In</span></h2>
+    <p class="section-desc">From personal computing to enterprise-grade networking — we've got every tech need covered under one roof.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="product-icon">🖥️</span>
+      <div class="product-name">Desktop PCs</div>
+      <p class="product-desc">High-performance desktop computers for home, office, and enterprise use. Custom builds available.</p>
+      <span class="product-tag">AVAILABLE</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">💻</span>
+      <div class="product-name">Laptops</div>
+      <p class="product-desc">Top brands — HP, Dell, Lenovo, Asus & more. Ultrabooks, gaming rigs, and business laptops.</p>
+      <span class="product-tag">TOP BRANDS</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🔐</span>
+      <div class="product-name">Biometric Systems</div>
+      <p class="product-desc">Fingerprint attendance, face recognition, access control devices for offices and institutions.</p>
+      <span class="product-tag">SECURITY</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🌐</span>
+      <div class="product-name">Network Solutions</div>
+      <p class="product-desc">Routers, switches, structured cabling, Wi-Fi setup, and complete network infrastructure design.</p>
+      <span class="product-tag">ENTERPRISE</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🖨️</span>
+      <div class="product-name">Peripherals & Accessories</div>
+      <p class="product-desc">Printers, monitors, keyboards, webcams, UPS, and all computing accessories at best prices.</p>
+      <span class="product-tag">IN STOCK</span>
+    </div>
+    <div class="product-card">
+      <span class="product-icon">🛠️</span>
+      <div class="product-name">AMC & Service</div>
+      <p class="product-desc">Annual maintenance contracts, on-site support, hardware repair, and OS/software installation.</p>
+      <span class="product-tag">SUPPORT</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" style="padding: 100px 5%;">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">// Why Choose Us //</div>
+      <h2 class="section-title">Trusted Tech <span>Since Day One</span></h2>
+      <p class="section-desc" style="margin-bottom:2.5rem;">ecarengp — Computer Zone &amp; Laptop is Nagpur's go-to destination for quality computing products and professional IT services.</p>
+      <div class="why-features">
+        <div class="feature-item">
+          <span class="feature-icon">✅</span>
+          <div>
+            <div class="feature-title">Genuine Products</div>
+            <p class="feature-text">100% authentic hardware from certified brands with valid warranty and invoices.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <div>
+            <div class="feature-title">Quick Delivery & Setup</div>
+            <p class="feature-text">Same-day delivery in Nagpur with on-site installation and configuration service.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🤝</span>
+          <div>
+            <div class="feature-title">Expert Guidance</div>
+            <p class="feature-text">Our team helps you pick the right product for your exact budget and requirement.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔧</span>
+          <div>
+            <div class="feature-title">After-Sales Support</div>
+            <p class="feature-text">Dedicated support team and AMC options for worry-free ownership.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-box">
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="500">0</span>+</div>
+        <div class="stat-label">Happy Clients</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:85%"></div></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="10">0</span>+</div>
+        <div class="stat-label">Years of Experience</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:70%"></div></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="1200">0</span>+</div>
+        <div class="stat-label">Devices Sold</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:95%"></div></div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="50">0</span>+</div>
+        <div class="stat-label">Business Clients</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:60%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div style="text-align:center; margin-bottom:4rem;">
+    <div class="section-label">// Get In Touch //</div>
+    <h2 class="section-title">Visit Us or <span>Drop a Query</span></h2>
+    <p class="section-desc" style="margin:0 auto;">Walk into our store or fill the form — we'll get back to you within hours.</p>
+  </div>
+  <div class="contact-inner">
+    <div>
+      <div class="contact-details">
+        <div class="contact-item">
+          <span class="contact-icon">🏪</span>
+          <div>
+            <div class="contact-label">Store Name</div>
+            <div class="contact-value">Computer Zone &amp; Laptop</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">👤</span>
+          <div>
+            <div class="contact-label">Dealer / Proprietor</div>
+            <div class="contact-value">ecarengp</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">Sitaburdi, Nagpur, Maharashtra</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📦</span>
+          <div>
+            <div class="contact-label">Products Available</div>
+            <div class="contact-value">Desktops · Laptops · Biometrics · Networking</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🕐</span>
+          <div>
+            <div class="contact-label">Store Hours</div>
+            <div class="contact-value">Mon – Sat: 10:00 AM – 8:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input class="form-input" type="text" placeholder="Enter your full name" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Interested In</label>
+        <select class="form-select form-input">
+          <option value="">— Select Product Category —</option>
+          <option>Desktop PC</option>
+          <option>Laptop</option>
+          <option>Biometric System</option>
+          <option>Networking Solutions</option>
+          <option>Accessories / Peripherals</option>
+          <option>AMC / Service</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Message</label>
+        <textarea class="form-textarea form-input" placeholder="Tell us your requirement or budget…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">COMPUTER ZONE &amp; LAPTOP</div>
+  <div class="footer-text">Dealer: <span>ecarengp</span> · Sitaburdi, Nagpur</div>
+  <div class="footer-text">© 2024 All Rights Reserved</div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✅ Enquiry Sent! We'll reach out shortly.</div>
+
+<script>
+  // Counter animation
+  function animateCounters() {
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = +el.dataset.target;
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current);
+        if (current >= target) clearInterval(timer);
+      }, 25);
+    });
+  }
+
+  // Intersection observer for counters
+  const statsBox = document.querySelector('.stats-box');
+  let counted = false;
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      animateCounters();
+    }
+  }, { threshold: 0.3 });
+  if (statsBox) obs.observe(statsBox);
+
+  // Product card stagger
+  const cards = document.querySelectorAll('.product-card');
+  const cardObs = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = `fadeUp 0.5s ${i * 0.08}s ease both`;
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => cardObs.observe(c));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+    e.target.reset();
+  }
+
+  // Smooth nav active
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let pos = window.scrollY + 100;
+    sections.forEach(sec => {
+      if (pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight) {
+        document.querySelectorAll('.nav-links a').forEach(a => {
+          a.style.color = a.getAttribute('href') === '#' + sec.id ? 'var(--accent)' : '';
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>
